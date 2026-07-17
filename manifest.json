@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "MagicSpace Counter",
+  "version": "3.0.0",
+  "description": "Счётчик Chat Space на основе Auto-Shift 13.1 с лицензированием и централизованной проверкой обновлений.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://app.chat-space.ai/*",
+    "https://ddcgobievxetikedcaqx.supabase.co/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.chat-space.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "MagicSpace Counter",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MagicSpace Counter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h1>MagicSpace Counter</h1>
+        <p id="version"></p>
+      </div>
+    </header>
+
+    <section id="activation-view" class="view hidden">
+      <h2>Активация</h2>
+      <p class="hint">
+        Введите код, который вы получили после оплаты.
+      </p>
+
+      <input
+        id="license-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="MAGIC-XXXX-XXXX"
+      >
+
+      <button id="activate-button" type="button">
+        Активировать
+      </button>
+
+      <div id="activation-message" class="message"></div>
+    </section>
+
+    <section id="active-view" class="view hidden">
+      <div class="status-row">
+        <span class="dot"></span>
+        <strong>Лицензия активна</strong>
+      </div>
+
+      <dl>
+        <div>
+          <dt>Пользователь</dt>
+          <dd id="employee-name">—</dd>
+        </div>
+        <div>
+          <dt>Действует до</dt>
+          <dd id="expires-at">Без ограничения</dd>
+        </div>
+        <div>
+          <dt>Устройств</dt>
+          <dd id="max-devices">1</dd>
+        </div>
+      </dl>
+
+      <button id="open-chatspace" class="primary" type="button">
+        Открыть Chat Space
+      </button>
+
+      <button id="recheck-button" class="secondary" type="button">
+        Проверить лицензию
+      </button>
+
+      <button id="remove-button" class="danger" type="button">
+        Удалить ключ с этого ПК
+      </button>
+
+      <div id="active-message" class="message"></div>
+    </section>
+
+
+    <section id="update-view" class="view update-view hidden">
+      <div class="update-badge">Доступно обновление</div>
+      <h2 id="update-title">Новая версия</h2>
+      <p id="update-changelog" class="hint update-changelog"></p>
+
+      <button id="update-button" class="primary" type="button">
+        Скачать обновление
+      </button>
+
+      <button id="later-button" class="secondary" type="button">
+        Позже
+      </button>
+
+      <div id="update-message" class="message"></div>
+    </section>
+
+    <section id="blocked-view" class="view hidden">
+      <div class="blocked-icon">!</div>
+      <h2>Доступ закрыт</h2>
+      <p id="blocked-message" class="hint"></p>
+
+      <button id="change-key-button" type="button">
+        Ввести другой ключ
+      </button>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
